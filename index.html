@@ -25,19 +25,19 @@
       <!-- Log View -->
       <div id="logView" class="mode-view hidden">
         <div class="log-section">
-          <h2>Drinks</h2>
+          <h2>Alcoholic drinks</h2>
           <div id="drinkLog" class="log-entries"></div>
         </div>
         <div class="log-section">
-          <h2>Soda</h2>
+          <h2>Ice cubes</h2>
           <div id="sodaLog" class="log-entries"></div>
         </div>
         <div class="log-section">
-          <h2>Fun</h2>
+          <h2>For friends</h2>
           <div id="funLog" class="log-entries"></div>
         </div>
         <div class="log-section">
-          <h2>Bottle</h2>
+          <h2>Whisky</h2>
           <div id="bottleLog" class="log-entries"></div>
         </div>
         <div class="bac-panel" id="bacPanel">
@@ -55,56 +55,46 @@
         <div id="advancedMode" class="mode-view active">
           <div class="counter-display advanced">
             <div class="counter-item">
-              <div class="counter-label">🍺</div>
+              <div class="counter-label large-beer-icon">🍺</div>
               <div id="drinkCount" class="count">0</div>
+              <button id="addDrinkButton" class="button add-button" aria-label="Add large beer"><span class="plus-symbol">+</span></button>
+              <button id="subtractDrinkButton" class="button subtract-button" aria-label="Remove large beer"></button>
             </div>
             <div class="counter-item">
-              <div class="counter-label">🧊</div>
-              <div id="sodaCount" class="count">0</div>
+              <div class="counter-label small-beer-icon">🍺</div>
+              <div id="smallBeerCount" class="count">0</div>
+              <button type="button" id="addSmallBeerButton" class="button add-button" aria-label="Add small beer"><span class="plus-symbol">+</span></button>
+              <button id="subtractSmallBeerButton" class="button subtract-button" aria-label="Remove small beer"></button>
             </div>
             <div class="counter-item">
-              <div class="counter-label">🍻</div>
-              <div id="funCount" class="count">0</div>
+              <div class="counter-label">🥃</div>
+              <div id="whiskyCount" class="count">0</div>
+              <button type="button" id="addWhiskyButton" class="button add-button" aria-label="Add whisky"><span class="plus-symbol">+</span></button>
+              <button id="subtractWhiskyButton" class="button subtract-button" aria-label="Remove whisky"></button>
             </div>
           </div>
           
           <!-- 4th category chip -->
-          <div class="extra-category-chip">
-            <div class="chip-emoji">🍾</div>
-            <div id="bottleCount" class="chip-count">0</div>
-            <div class="chip-buttons">
-              <button id="addBottleButton" class="button chip-add-button">
-                <span class="plus-symbol">+</span>
-              </button>
-              <button id="subtractBottleButton" class="button chip-subtract-button">
-              </button>
+          <div class="secondary-category-row">
+            <div class="secondary-category">
+              <div class="chip-emoji">🧊</div>
+              <div id="sodaCount" class="chip-count">0</div>
+              <div class="chip-buttons">
+                <button id="addSodaButton" class="button chip-add-button" aria-label="Add ice cube">
+                  <span class="plus-symbol">+</span>
+                </button>
+                <button id="subtractSodaButton" class="button chip-subtract-button" aria-label="Remove ice cube"></button>
+              </div>
             </div>
-          </div>
-          
-          <div class="buttons-container advanced">
-            <div class="button-column">
-              <button id="addDrinkButton" class="button add-button">
+            <div class="secondary-category">
+              <div class="chip-emoji">🍻</div>
+              <div id="funCount" class="chip-count">0</div>
+              <div class="chip-buttons">
+                <button id="addFunButton" class="button chip-add-button" aria-label="Add drink for friends">
                 <span class="plus-symbol">+</span>
-                <span class="button-text">ADD DRINK</span>
-              </button>
-              <button id="subtractDrinkButton" class="button subtract-button">
-              </button>
-            </div>
-            <div class="button-column">
-              <button id="addSodaButton" class="button add-button">
-                <span class="plus-symbol">+</span>
-                <span class="button-text">ADD SODA</span>
-              </button>
-              <button id="subtractSodaButton" class="button subtract-button">
-              </button>
-            </div>
-            <div class="button-column">
-              <button id="addFunButton" class="button add-button">
-                <span class="plus-symbol">+</span>
-                <span class="button-text">ADD FUN</span>
-              </button>
-              <button id="subtractFunButton" class="button subtract-button">
-              </button>
+                </button>
+                <button id="subtractFunButton" class="button chip-subtract-button" aria-label="Remove drink for friends"></button>
+              </div>
             </div>
           </div>
           
@@ -128,16 +118,20 @@
             <div id="cashierDrinkCount" class="cashier-count">0</div>
           </div>
           <div class="cashier-item">
+            <div class="cashier-emoji small-beer-icon">🍺</div>
+            <div id="cashierSmallBeerCount" class="cashier-count">0</div>
+          </div>
+          <div class="cashier-item">
+            <div class="cashier-emoji">🥃</div>
+            <div id="cashierWhiskyCount" class="cashier-count">0</div>
+          </div>
+          <div class="cashier-item">
             <div class="cashier-emoji">🧊</div>
             <div id="cashierSodaCount" class="cashier-count">0</div>
           </div>
           <div class="cashier-item">
             <div class="cashier-emoji">🍻</div>
             <div id="cashierFunCount" class="cashier-count">0</div>
-          </div>
-          <div class="cashier-item">
-            <div class="cashier-emoji">🍾</div>
-            <div id="cashierBottleCount" class="cashier-count">0</div>
           </div>
         </div>
       </div>

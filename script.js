@@ -5,16 +5,18 @@ const advancedMode = document.getElementById("advancedMode");
 const drinkCount = document.getElementById("drinkCount");
 const sodaCount = document.getElementById("sodaCount");
 const funCount = document.getElementById("funCount");
-const bottleCount = document.getElementById("bottleCount");
+const smallBeerCount = document.getElementById("smallBeerCount");
+const whiskyCount = document.getElementById("whiskyCount");
 
 // Cashier mode elements
 const confirmButton = document.getElementById("confirmButton");
 const cashierMode = document.getElementById("cashierMode");
 const closeCashierButton = document.getElementById("closeCashierButton");
 const cashierDrinkCount = document.getElementById("cashierDrinkCount");
+const cashierSmallBeerCount = document.getElementById("cashierSmallBeerCount");
 const cashierSodaCount = document.getElementById("cashierSodaCount");
 const cashierFunCount = document.getElementById("cashierFunCount");
-const cashierBottleCount = document.getElementById("cashierBottleCount");
+const cashierWhiskyCount = document.getElementById("cashierWhiskyCount");
 
 // Log view elements
 const logToggle = document.getElementById("logToggle");
@@ -42,16 +44,18 @@ const genderFemale = document.getElementById("genderFemale");
 // Initialize counts and logs from localStorage or default to empty
 let counts = {
   drink: parseInt(localStorage.getItem("drinkCount")) || 0,
+  smallBeer: parseInt(localStorage.getItem("smallBeerCount")) || 0,
   soda: parseInt(localStorage.getItem("sodaCount")) || 0,
   fun: parseInt(localStorage.getItem("funCount")) || 0,
-  bottle: parseInt(localStorage.getItem("bottleCount")) || 0,
+  whisky: parseInt(localStorage.getItem("whiskyCount")) || parseInt(localStorage.getItem("bottleCount")) || 0,
 };
 
 let logs = {
   drink: JSON.parse(localStorage.getItem("drinkLog")) || [],
+  smallBeer: JSON.parse(localStorage.getItem("smallBeerLog")) || [],
   soda: JSON.parse(localStorage.getItem("sodaLog")) || [],
   fun: JSON.parse(localStorage.getItem("funLog")) || [],
-  bottle: JSON.parse(localStorage.getItem("bottleLog")) || [],
+  whisky: JSON.parse(localStorage.getItem("whiskyLog")) || JSON.parse(localStorage.getItem("bottleLog")) || [],
 };
 
 // Header reset button
@@ -86,7 +90,8 @@ function isISOTimestamp(ts) {
 
 // BAC constants
 const BAC_DRINK = { volume: 620, abv: 5.0 };
-const BAC_BOTTLE = { volume: 40, abv: 40.0 };
+const BAC_SMALL_BEER = { volume: 330, abv: 5.0 };
+const BAC_WHISKY = { volume: 40, abv: 40.0 };
 const ETHANOL_DENSITY = 0.789;
 const BAC_ELIMINATION_RATE = 0.016;
 const R_MALE = 0.68;
@@ -121,7 +126,8 @@ function calculateBAC() {
   };
 
   addBACEvents(logs.drink, BAC_DRINK);
-  addBACEvents(logs.bottle, BAC_BOTTLE);
+  addBACEvents(logs.smallBeer, BAC_SMALL_BEER);
+  addBACEvents(logs.whisky, BAC_WHISKY);
 
   const now = Date.now();
   const pastEvents = bacEvents
@@ -203,6 +209,13 @@ function updateLogDisplay() {
     drinkLog.appendChild(div);
   });
 
+  logs.smallBeer.forEach((ts) => {
+    const div = document.createElement("div");
+    const display = isISOTimestamp(ts) ? formatTimestamp(ts) : ts;
+    div.textContent = `Small beer ${display}`;
+    drinkLog.appendChild(div);
+  });
+
   logs.soda.forEach((ts) => {
     const div = document.createElement("div");
     const display = isISOTimestamp(ts) ? formatTimestamp(ts) : ts;
@@ -217,10 +230,10 @@ function updateLogDisplay() {
     funLog.appendChild(div);
   });
 
-  logs.bottle.forEach((ts) => {
+  logs.whisky.forEach((ts) => {
     const div = document.createElement("div");
     const display = isISOTimestamp(ts) ? formatTimestamp(ts) : ts;
-    div.textContent = `Bottle ${display}`;
+    div.textContent = `Whisky 4cl ${display}`;
     bottleLog.appendChild(div);
   });
 
@@ -232,9 +245,10 @@ function updateLogDisplay() {
 // Update cashier display
 function updateCashierDisplay() {
   cashierDrinkCount.textContent = counts.drink;
+  cashierSmallBeerCount.textContent = counts.smallBeer;
   cashierSodaCount.textContent = counts.soda;
   cashierFunCount.textContent = counts.fun;
-  cashierBottleCount.textContent = counts.bottle;
+  cashierWhiskyCount.textContent = counts.whisky;
 }
 
 // Save logs to localStorage
@@ -243,7 +257,8 @@ function saveLogs() {
     localStorage.setItem("drinkLog", JSON.stringify(logs.drink));
     localStorage.setItem("sodaLog", JSON.stringify(logs.soda));
     localStorage.setItem("funLog", JSON.stringify(logs.fun));
-    localStorage.setItem("bottleLog", JSON.stringify(logs.bottle));
+    localStorage.setItem("smallBeerLog", JSON.stringify(logs.smallBeer));
+    localStorage.setItem("whiskyLog", JSON.stringify(logs.whisky));
     console.log("Logs saved:", logs);
     updateLogDisplay(); // Update display after saving
   } catch (error) {
@@ -255,9 +270,10 @@ function saveLogs() {
 function updateDisplays() {
   // Update advanced mode displays
   drinkCount.textContent = counts.drink;
+  smallBeerCount.textContent = counts.smallBeer;
   sodaCount.textContent = counts.soda;
   funCount.textContent = counts.fun;
-  bottleCount.textContent = counts.bottle;
+  whiskyCount.textContent = counts.whisky;
 
   // Update log display
   updateLogDisplay();
@@ -267,9 +283,10 @@ function updateDisplays() {
 
   // Save all counts to localStorage
   localStorage.setItem("drinkCount", counts.drink.toString());
+  localStorage.setItem("smallBeerCount", counts.smallBeer.toString());
   localStorage.setItem("sodaCount", counts.soda.toString());
   localStorage.setItem("funCount", counts.fun.toString());
-  localStorage.setItem("bottleCount", counts.bottle.toString());
+  localStorage.setItem("whiskyCount", counts.whisky.toString());
 }
 
 // Update mode display
@@ -282,15 +299,17 @@ function updateModeDisplay() {
 function resetCounts() {
   counts = {
     drink: 0,
+    smallBeer: 0,
     soda: 0,
     fun: 0,
-    bottle: 0,
+    whisky: 0,
   };
   logs = {
     drink: [],
+    smallBeer: [],
     soda: [],
     fun: [],
-    bottle: [],
+    whisky: [],
   };
   updateDisplays();
   saveLogs();
@@ -307,6 +326,44 @@ document.getElementById("addDrinkButton").addEventListener("click", () => {
   logs.drink.push(ts);
   updateDisplays();
   saveLogs();
+});
+
+document.getElementById("addSmallBeerButton").addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  const ts = getCurrentTimestamp();
+  counts.smallBeer++;
+  logs.smallBeer.push(ts);
+  updateDisplays();
+  saveLogs();
+});
+
+document.getElementById("subtractSmallBeerButton").addEventListener("click", () => {
+  if (counts.smallBeer > 0) {
+    counts.smallBeer--;
+    logs.smallBeer.pop();
+    updateDisplays();
+    saveLogs();
+  }
+});
+
+document.getElementById("addWhiskyButton").addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  const ts = getCurrentTimestamp();
+  counts.whisky++;
+  logs.whisky.push(ts);
+  updateDisplays();
+  saveLogs();
+});
+
+document.getElementById("subtractWhiskyButton").addEventListener("click", () => {
+  if (counts.whisky > 0) {
+    counts.whisky--;
+    logs.whisky.pop();
+    updateDisplays();
+    saveLogs();
+  }
 });
 
 document.getElementById("subtractDrinkButton").addEventListener("click", () => {
@@ -354,24 +411,6 @@ document.getElementById("subtractFunButton").addEventListener("click", () => {
   }
 });
 
-// 4th category (bottle) event listeners
-document.getElementById("addBottleButton").addEventListener("click", () => {
-  const ts = getCurrentTimestamp();
-  console.log("Adding bottle at:", ts);
-  counts.bottle++;
-  logs.bottle.push(ts);
-  updateDisplays();
-  saveLogs();
-});
-
-document.getElementById("subtractBottleButton").addEventListener("click", () => {
-  if (counts.bottle > 0) {
-    counts.bottle--;
-    logs.bottle.pop();
-    updateDisplays();
-    saveLogs();
-  }
-});
 
 // Physical data event listeners
 physicalDataToggle.addEventListener("click", () => {
